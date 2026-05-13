@@ -1,4 +1,12 @@
-# Skin2Mind — Scripts, Environment, and Config (open-source bundle)
+# Skin2Mind: A Multimodal Framework for Mental Health Risk Screening via Facial Images and Structured Skin Reports
+
+![Skin2Mind technical roadmap: mental health risk prediction from multimodal skin data (tabular skin reports and facial images)](figures/skin2mind-framework-overview.png)
+
+*Overview figure rendered from the paper PDF ([`miccai-final.pdf`](miccai-final.pdf)).*
+
+---
+
+## Open-source bundle (this repository)
 
 This repository is published as a **minimal bundle** containing only:
 
@@ -7,6 +15,7 @@ This repository is published as a **minimal bundle** containing only:
 | **`script/`** | Runnable pipeline stages: tabular splits, tabular→text, Qwen text embeddings, PanDerm image embeddings, image-anchor fusion. |
 | **`env/`** | Conda environment export and pip requirements for reproducing the runtime. |
 | **`config/`** | Example environment file for path and hyperparameter wiring (`pipeline.env.example`). |
+| **`figures/`** | Framework overview image for this README (rasterized from the paper PDF). |
 
 Everything else (raw data, cropped images, embeddings, checkpoints, SLURM drivers, top-level `run_pipeline.sh`, etc.) is **out of scope for this release** and remains on your side. Treat this tree as a **drop-in `script/` + `env/` + `config/`** layer you place next to your own project root, data layout, and orchestration.
 
@@ -17,6 +26,8 @@ Scripts assume a **project root** directory: either set `PROJECT_ROOT` in `confi
 ## Layout (what is in this bundle)
 
 ```text
+figures/
+  skin2mind-framework-overview.png
 script/
   exp1-tabular/
     data_split.py              # stratified k-fold CSV splits
