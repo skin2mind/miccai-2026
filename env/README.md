@@ -1,55 +1,61 @@
-# skin2mind 环境配置文件
+# skin2mind environment files
 
-本目录包含 `skin2mind` conda 环境的完整导出文件。
+This directory contains exports of the **`skin2mind`** conda environment used for the Skin2Mind pipeline (tabular processing, Qwen text embeddings, PanDerm-style image embeddings, and fusion experiments).
 
-## 文件说明
+## Files
 
-- **skin2mind_requirements.txt**: pip 格式的依赖列表
-- **skin2mind_environment.yml**: conda 格式的完整环境配置
+| File | Description |
+|------|-------------|
+| **`skin2mind_environment.yml`** | Full conda environment specification (`conda env create -f ...`). |
+| **`skin2mind_requirements.txt`** | Pip-style dependency list (for pip-only installs or inspection). |
 
-## 环境信息
+## Snapshot metadata (export date: 2026-01-26)
 
-- **环境名称**: skin2mind
-- **Python 版本**: 3.10.19
-- **路径**: `/fs04/scratch2/he12/gracel/miniconda3/envs/skin2mind`
+These versions reflect the machine that produced the export; **your resolved versions may differ** after `conda env update` or platform-specific wheels.
 
-## 核心依赖
+- **Environment name:** `skin2mind`
+- **Python:** 3.10.x (see the YAML for the exact pin at export time)
 
-### 深度学习框架
-- PyTorch: 2.10.0+cu128 (CUDA 12.8)
+### Deep learning
+
+- PyTorch: 2.10.0+cu128 (CUDA 12.8) — adjust if your cluster uses another CUDA major.
 - Transformers: 5.1.0
 - Accelerate: 1.12.0
 
-### 数据处理
+### Tabular / ML utilities
+
 - NumPy: 1.26.4
 - Pandas: 2.3.3
-- Scikit-learn: 1.7.2
+- scikit-learn: 1.7.2
 - SciPy: 1.15.3
 
-## 使用方法
+## Usage
 
-### 使用 conda 重建环境
+### Recreate with conda (recommended)
+
+From the repository root (parent of `env/`):
 
 ```bash
 conda env create -f env/skin2mind_environment.yml
 conda activate skin2mind
 ```
 
-### 使用 pip 安装依赖
+### Install with pip only
+
+Create a **Python 3.10** virtual environment first, then:
 
 ```bash
 pip install -r env/skin2mind_requirements.txt
 ```
 
-**注意**: 如果使用 pip 安装，需要先创建 Python 3.10 环境，并且某些 CUDA 相关的包可能需要根据系统配置调整。
+You may need to install **PyTorch** separately for your CUDA / CPU target from [pytorch.org](https://pytorch.org). Image embedding scripts typically also need **`open-clip-torch`** (or equivalent) if not already pulled in.
 
-## 注意事项
+## Notes
 
-1. 此环境配置了 CUDA 12.8 支持，适用于 GPU 计算节点
-2. 在非 GPU 节点上检查时，`torch.cuda.is_available()` 可能返回 `False`，但在 GPU 节点上应该正常工作
-3. 某些包（如 `packaging`）在 requirements.txt 中使用了标准版本号，但在实际环境中可能有本地构建路径
+1. The export targets **GPU nodes** with CUDA 12.8–compatible PyTorch wheels. On CPU-only machines, `torch.cuda.is_available()` will be `False`; that is expected.
+2. Some entries in `requirements.txt` use normal version pins, while the live conda env may still contain **local build paths** for a few packages; treat the YAML as the primary reproducibility artifact when in doubt.
+3. After major upgrades, regenerate `skin2mind_environment.yml` from a clean solve on your target OS/GPU stack and bump the snapshot note above.
 
-## 更新日期
+## See also
 
-2026-01-26
-
+Repository overview and how this bundle fits together: **`../README.md`**.
